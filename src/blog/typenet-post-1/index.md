@@ -193,7 +193,7 @@ println!("Assertions passed!");
 
 With that change, the invalid operations no longer compiled.
 
-```rust,compile_fail
+```rust,compile_fail,E0308
 {{#rustdoc_include ../../../listings/typenet-post-1/level_3.rs:9999}}
 #
 // 3 o'clock + 5 o'clock
@@ -264,7 +264,7 @@ println!("Assertions passed!");
 
 Attempting to operate on two values from opposing streams then failed to compile.
 
-```rust,compile_fail
+```rust,compile_fail,E0308
 {{#rustdoc_include ../../../listings/typenet-post-1/level_4.rs:9999}}
 #
 let nonsense1 = SeqPoint::<Out>::new(1) + SeqOffset::<In>::new(2);
@@ -297,7 +297,7 @@ println!("Assertions passed!");
 
 The same misuse of `ConnState` fields from before then failed to compile.
 
-```rust,compile_fail
+```rust,compile_fail,E0308
 {{#rustdoc_include ../../../listings/typenet-post-1/level_4.rs:9999}}
 #
 # struct ConnState {
