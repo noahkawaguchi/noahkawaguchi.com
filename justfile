@@ -5,3 +5,8 @@ serve-vm:
 # Check spelling with Codebook
 spell-check:
     git ls-files -z | xargs -0 codebook-lsp lint
+
+# Remove the built book and generated RSS feed
+clean:
+    mdbook clean
+    rm -f src/feed.xml
