@@ -4,9 +4,13 @@ words = [
     "Kawaguchi's",
     "NXT",
     "RCV",
+    "SEG",
     "SND",
     "TCP's",
+    "WND",
     "acked",
+    "codebase's",
+    "doctests",
     "frontmatter",
     "mdbook",
     "miterlimit",
@@ -16,6 +20,7 @@ words = [
     "pkgs",
     "pname",
     "rustfmt",
+    "typestate",
 ]
 ignore_paths = ["flake.lock"]
 ignore_patterns = ['\b0x[a-fA-F0-9_]{4,9}\b']
