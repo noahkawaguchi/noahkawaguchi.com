@@ -43,6 +43,7 @@
             mdbook
             mdbook-frontmatter-strip
             mdbook-rss-feed
+            tombi
           ];
         };
       }
