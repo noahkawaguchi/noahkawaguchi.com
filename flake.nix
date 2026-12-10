@@ -19,12 +19,12 @@
 
         mdbook-frontmatter-strip = pkgs.rustPlatform.buildRustPackage (finalAttrs: {
           pname = "mdbook-frontmatter-strip";
-          version = "2.0.0";
+          version = "3.0.0";
           src = pkgs.fetchCrate {
             inherit (finalAttrs) pname version;
-            hash = "sha256-6/d3Ghd57NAfV+HEnYkh6tBo/9+v582vOrxihegdv08=";
+            hash = "sha256-77slqljfQDuyNj3V3XB+dPoUy/ktOymtqiy5gbFQRHM=";
           };
-          cargoHash = "sha256-zpa7Ok6db4XMXAZC1FKsybD1YOzZZemAXLBxie/2qFw=";
+          cargoHash = "sha256-BqQOVHW+2Yum6T/cAb4L8mip7bgx+Y185KRC8Lw3LjI=";
         });
       in
       {
