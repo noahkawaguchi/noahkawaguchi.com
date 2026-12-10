@@ -16,14 +16,14 @@ site-url      = "https://noahkawaguchi.com/" # Required by `mdbook-rss-feed`
 renderers        = ["html"]              # Ensure the preprocessor only runs for HTML builds
 before           = ["frontmatter-strip"] # Run this before `mdbook-frontmatter-strip`
 full-preview     = true                  # Use the whole chapter as the preview, not an excerpt
+rss-filename     = "feed.xml"            # RSS output filename
 default-behavior = "exclude-all"         # Opt-in mode: only include chapters marked `feed: include`
 strict           = true                  # Fail the build on a frontmatter parse error
 
 [preprocessor.frontmatter-strip]
 renderers = ["html"]
 
-# Rename `rss.xml` to `feed.xml`, including the self link inside the file, and remove trailing
-# `index.html` from item URLs
+# Remove trailing `index.html` from item URLs in `feed.xml`
 [preprocessor.feed-postprocess]
 command = "./scripts/feed-postprocess.sh"
 after   = ["rss-feed"]

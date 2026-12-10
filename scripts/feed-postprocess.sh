@@ -3,12 +3,8 @@ set -o errexit -o nounset -o pipefail
 
 ################################################################################
 #
-# mdBook preprocessor that:
-#
-# - Renames `rss.xml` to `feed.xml`, including the self link contained in the
-#   file
-# - Cleans up item URLs by removing trailing `index.html` (matching the clean
-#   URLs from `theme/script.js`)
+# mdBook preprocessor that cleans up item URLs in `feed.xml` by removing
+# trailing `index.html` (matching the clean URLs from `theme/script.js`)
 #
 ################################################################################
 
@@ -18,34 +14,28 @@ if [[ "${1:-}" == "supports" ]]; then exit 0; fi
 
 # Find the source directory
 input=$(cat)
-root=$(jq -r '.[0].root' <<<"$input")
-src=$(jq -r '.[0].config.book.src // "src"' <<<"$input")
+root=$(jq --raw-output '.[0].root' <<<"$input")
+src=$(jq --raw-output '.[0].config.book.src // "src"' <<<"$input")
 
-rss="$root/$src/rss.xml"
 feed="$root/$src/feed.xml"
 
-if [[ -f "$rss" ]]; then
+if [[ -f "$feed" ]]; then
   tmp=$(mktemp)
 
-  # Rewrite the self link to the new file name and strip trailing `index.html`
-  # from `<link>` and `<guid>` only (not post content, which may link
-  # elsewhere). The `g` flag is needed because the whole feed is written on one
-  # line.
+  # Strip trailing `index.html` from `<link>` and `<guid>` only (not post
+  # content, which may link elsewhere). The `g` flag is needed because the whole
+  # feed is written on one line.
   sed \
-    -e 's|/rss\.xml"|/feed.xml"|' \
     -e 's|/index\.html</link>|/</link>|g' \
     -e 's|/index\.html</guid>|/</guid>|g' \
-    "$rss" >"$tmp"
+    "$feed" >"$tmp"
 
   # Only write when something changed
-  if cmp -s "$tmp" "$feed"; then
+  if cmp --silent "$tmp" "$feed"; then
     rm "$tmp"
   else
     mv "$tmp" "$feed"
   fi
-
-  # Remove the original `rss.xml` file so only `feed.xml` is served
-  rm "$rss"
 fi
 
 # A preprocessor must print the book to stdout
